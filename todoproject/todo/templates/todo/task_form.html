@@ -1,0 +1,19 @@
+{% extends 'todo/base.html' %}
+{% block content %}
+<h2>{% if task %}Edit Task{% else %}Add{% endif %}Task</h2>
+{% if errors %}<div class="alert alert-danger" role="alert">{{ errors }}</div>{% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" name="title" value="{{ task.title}}">
+        </div>
+        <div class="mb-3">
+            <label  class="form-label">Description</label>
+            <textarea class="form-control" name="description" rows="3">{{ task.description}}</textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">save</button>
+        <a href="{% url 'todo:task_list' %}" class="btn btn-secondary">Cancel</a>
+        
+    </form>
+{%endblock %}
